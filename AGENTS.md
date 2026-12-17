@@ -29,6 +29,8 @@ src/
     CriterionRow.tsx     # Single criterion: dropdown + input + remove
     ResultsList.tsx      # Infinite scroll word list
     WordChip.tsx         # Word chip with popover definition
+    UpdateNotice.tsx     # Silent service-worker updates, with a fallback button
+    updateTiming.ts      # When updates are checked, installed and offered
     ui/                  # shadcn/ui components
   lib/
     filters.ts           # Filter functions for each search mode
@@ -51,3 +53,7 @@ src/
 - Has length
 
 Multiple criteria combine with AND logic.
+
+## App updates
+
+The app installs new versions silently: while hidden, or on start or a return after 10 minutes away, before any input. Search criteria and the dictionary choice are saved to localStorage on every change, so these reloads lose nothing. Any future state that a reload would lose must block it with a `beforeunload` handler that calls `preventDefault()`. `pnpm test:e2e:pwa` exercises updates with a real service worker.
